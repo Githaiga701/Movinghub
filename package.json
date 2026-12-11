@@ -1,0 +1,19 @@
+{
+  "name": "movinghub",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "pnpm --filter @movinghub/db generate",
+    "db:migrate": "pnpm --filter @movinghub/db migrate",
+    "db:seed": "pnpm --filter @movinghub/db seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.6.0",
+    "typescript": "~5.9.3"
+  }
+}
