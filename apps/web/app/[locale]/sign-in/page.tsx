@@ -1,18 +1,21 @@
 "use client";
 
-import type { AppRouter } from "@movinghub/api";
 import { toKenyanE164 } from "@movinghub/core";
 import { t, type Locale } from "@movinghub/i18n";
-import { createTRPCClient, httpBatchLink } from "@trpc/client";
-import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { browserSupabase } from "@/lib/supabase-browser";
+import { api } from "@/lib/trpc-client";
 
-const api = createTRPCClient<AppRouter>({ links: [httpBatchLink({ url: "/api/trpc" })] });
+export default function SignInPage() {
+  // useSearchParams needs a Suspense boundary on a prerendered page.
+  return <Suspense><SignIn /></Suspense>;
+}
 
-export default function SignIn() {
+function SignIn() {
   const locale = useParams<{ locale: Locale }>().locale;
   const router = useRouter();
+  const nextPath = useSearchParams().get("next");
   const [phone, setPhone] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [code, setCode] = useState("");
@@ -41,7 +44,8 @@ export default function SignIn() {
       return setError(t(locale, "signIn.failed"));
     }
     await api.me.ensure.mutate();
-    router.push(`/${locale}/movers`);
+    // Only same-site paths, so the link can't bounce users to another site.
+    router.push(/^\/(?![\/\\])/.test(nextPath ?? "") ? nextPath! : `/${locale}/movers`);
   }
 
   return (

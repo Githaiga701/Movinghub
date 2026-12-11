@@ -3,10 +3,11 @@ import { createDb, users } from "@movinghub/db";
 import { eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { createCaller } from "./index";
+import { fakeStorage } from "./test-utils";
 
 const db = createDb();
-const anon = createCaller({ db, authUser: null });
-const as = (id: string, phone: string) => createCaller({ db, authUser: { id, phone } });
+const anon = createCaller({ db, authUser: null, storage: fakeStorage });
+const as = (id: string, phone: string) => createCaller({ db, authUser: { id, phone }, storage: fakeStorage });
 const NEW_PHONE = "+254799999901";
 
 afterAll(async () => {

@@ -7,7 +7,7 @@
   "types": "src/index.ts",
   "scripts": {
     "test": "vitest run src/sms-hook.test.ts",
-    "test:db": "vitest run",
+    "test:db": "vitest run --no-file-parallelism",
     "typecheck": "tsc"
   },
   "dependencies": {

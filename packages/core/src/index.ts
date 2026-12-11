@@ -4,3 +4,4 @@ export * from "./quotes";
 export * from "./rating";
 export * from "./privacy";
 export * from "./phone";
+export * from "./verification";
