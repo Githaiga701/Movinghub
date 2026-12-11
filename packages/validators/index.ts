@@ -23,3 +23,38 @@ export const directorySearchInput = z.object({
 });
 
 export const slugInput = z.object({ slug: z.string().min(1).max(80) });
+
+const DOC_TYPES = [
+  "national_id_front", "national_id_back", "selfie", "kra_pin", "driving_licence", "good_conduct",
+  "business_permit", "git_insurance", "logbook", "ntsa_inspection", "vehicle_photo",
+] as const;
+export const docTypeInput = z.object({ type: z.enum(DOC_TYPES) });
+
+export const moverApplyInput = z.object({
+  type: z.enum(["individual", "company"]),
+  name: z.string().trim().min(2).max(80),
+  bio: z.string().trim().max(1000).default(""),
+  kraPin: z.string().trim().regex(/^[AP]\d{9}[A-Z]$/i).toUpperCase().optional(),
+  acceptsSameDay: z.boolean().default(false),
+});
+export const moverUpdateInput = moverApplyInput.pick({ bio: true, kraPin: true, acceptsSameDay: true }).partial();
+export const setAreasInput = z.object({ areaSlugs: z.array(z.string().max(60)).min(1).max(30) });
+export const addVehicleInput = z.object({
+  // Kenyan plates, stored as "KDA 123A" whatever spacing was typed, so the unique index catches duplicates.
+  regNumber: z.string().toUpperCase().transform((s) => s.replace(/\s+/g, "").replace(/^(K[A-Z]{2})/, "$1 ")).pipe(z.string().regex(/^K[A-Z]{2} \d{3}[A-Z]?$/)),
+  class: z.enum(VEHICLE_CLASSES),
+  capacityKg: z.number().int().min(100).max(40_000).optional(),
+});
+export const addDocumentInput = z.object({
+  type: z.enum(DOC_TYPES),
+  path: z.string().min(1).max(200),
+  expiresAt: z.iso.date().optional(),
+});
+
+export const idInput = z.object({ id: z.uuid() });
+export const reviewDocumentInput = z.object({ id: z.uuid(), decision: z.enum(["approved", "rejected"]), note: z.string().trim().max(500).optional() });
+export const setMoverStatusInput = z.object({
+  id: z.uuid(),
+  status: z.enum(["approved", "rejected", "suspended", "banned"]),
+  reason: z.string().trim().max(500).optional(),
+});

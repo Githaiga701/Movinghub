@@ -135,6 +135,16 @@
     // The maximum file size allowed (e.g. "5MB", "500KB").
     "file_size_limit": "50MiB",
 
+    // Mover verification documents: private, read only through short-lived signed URLs (docs/06).
+    // Create the same bucket in the hosted project.
+    "buckets": {
+      "mover-docs": {
+        "public": false,
+        "file_size_limit": "5MiB",
+        "allowed_mime_types": ["image/webp", "image/jpeg", "image/png", "application/pdf"]
+      }
+    },
+
     // Uncomment to configure local storage buckets
     // "buckets": {
     //   "images": {

@@ -1,11 +1,12 @@
-import { users, type createDb } from "@movinghub/db";
+import { movers, users, type createDb } from "@movinghub/db";
+import type { Storage } from "./storage";
 import { initTRPC, TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 
 export type Db = ReturnType<typeof createDb>;
 /** The Supabase Auth user, already verified by the caller (web route or test). */
 export type AuthUser = { id: string; phone: string };
-export type Context = { db: Db; authUser: AuthUser | null };
+export type Context = { db: Db; authUser: AuthUser | null; storage: Storage };
 
 const t = initTRPC.context<Context>().create();
 
@@ -25,4 +26,17 @@ export const userProcedure = authedProcedure.use(async ({ ctx, next }) => {
   if (!user) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "CALL_ME_ENSURE" });
   if (user.isBanned) throw new TRPCError({ code: "FORBIDDEN" });
   return next({ ctx: { ...ctx, user } });
+});
+
+/** The signed-in user's own mover account. */
+export const moverProcedure = userProcedure.use(async ({ ctx, next }) => {
+  const [mover] = await ctx.db.select().from(movers).where(eq(movers.userId, ctx.user.id));
+  if (!mover) throw new TRPCError({ code: "NOT_FOUND", message: "NOT_A_MOVER" });
+  if (mover.status === "banned") throw new TRPCError({ code: "FORBIDDEN" });
+  return next({ ctx: { ...ctx, mover } });
+});
+
+export const adminProcedure = userProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== "admin" && ctx.user.role !== "ops") throw new TRPCError({ code: "FORBIDDEN" });
+  return next();
 });
