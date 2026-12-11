@@ -50,6 +50,8 @@ export const serviceAreas = pgTable("service_areas", {
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   county: text("county").notNull(),
+  /** Approximate centre, used as the pickup/drop-off point until the customer drops a pin. */
+  center: point("center"),
   active: boolean("active").notNull().default(true),
   ...stamps,
 });

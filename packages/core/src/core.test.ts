@@ -120,3 +120,29 @@ describe("phone", () => {
     for (const p of ["", "0812345678", "+255712345678", "07123456789", "07123abc78"]) expect(toKenyanE164(p)).toBeNull();
   });
 });
+
+import { quoteWindowEndsAt } from "./lifecycle";
+import { roadDistanceKm, vehicleFits } from "./geo";
+
+describe("geo", () => {
+  it("estimates road distance between two Nairobi points", () => {
+    // Westlands → Rongai is about 15 km in a straight line.
+    const km = roadDistanceKm({ lat: -1.2676, lng: 36.8108 }, { lat: -1.3963, lng: 36.7448 });
+    expect(km).toBeGreaterThan(15);
+    expect(km).toBeLessThan(25);
+    expect(roadDistanceKm({ lat: -1.3, lng: 36.8 }, { lat: -1.3, lng: 36.8 })).toBe(0);
+  });
+  it("lets bigger vehicles take smaller jobs, not the reverse", () => {
+    expect(vehicleFits("truck_7t", "canter_3t")).toBe(true);
+    expect(vehicleFits("canter_3t", "canter_3t")).toBe(true);
+    expect(vehicleFits("pickup_1t", "canter_3t")).toBe(false);
+  });
+});
+
+describe("quote window end", () => {
+  it("adds the window to now", () => {
+    const now = new Date("2027-01-10T06:00:00Z");
+    expect(quoteWindowEndsAt(new Date("2027-01-20T06:00:00Z"), now)).toEqual(new Date("2027-01-11T06:00:00Z"));
+    expect(quoteWindowEndsAt(new Date("2027-01-10T12:00:00Z"), now)).toEqual(new Date("2027-01-10T07:00:00Z"));
+  });
+});

@@ -58,3 +58,33 @@ export const setMoverStatusInput = z.object({
   status: z.enum(["approved", "rejected", "suspended", "banned"]),
   reason: z.string().trim().max(500).optional(),
 });
+
+const place = z.object({
+  areaSlug: z.string().max(60),
+  /** Optional pin; defaults to the area's centre. Kept within greater Nairobi. */
+  point: z.object({ lat: z.number().min(-1.6).max(-1.0), lng: z.number().min(36.6).max(37.1) }).optional(),
+  landmark: z.string().trim().max(200).default(""),
+  floor: z.number().int().min(0).max(40).default(0),
+  hasLift: z.boolean().default(false),
+});
+
+export const createRequestInput = z.object({
+  houseSize: z.enum(HOUSE_SIZES),
+  pickup: place,
+  dropoff: place,
+  moveDate: z.iso.date(),
+  timeWindow: z.enum(["morning", "afternoon", "evening", "flexible"]).default("flexible"),
+  addons: z.array(z.enum(ADDONS)).max(ADDONS.length).default([]),
+  notes: z.string().trim().max(1000).default(""),
+  /** Set when the customer asks one mover from their directory profile. */
+  targetMoverSlug: z.string().max(80).optional(),
+});
+
+export const createQuoteInput = z.object({
+  requestId: z.uuid(),
+  price: z.number().int().min(500).max(1_000_000),
+  crewSize: z.number().int().min(1).max(30),
+  vehicleId: z.uuid().optional(),
+  includes: z.array(z.string().trim().min(1).max(60)).max(10).default([]),
+  notes: z.string().trim().max(1000).default(""),
+});

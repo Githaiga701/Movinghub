@@ -66,7 +66,7 @@ export const directoryRouter = router({
 
   areas: publicProcedure.query(({ ctx }) =>
     ctx.db
-      .select({ name: serviceAreas.name, slug: serviceAreas.slug, county: serviceAreas.county, movers: count(movers.id) })
+      .select({ name: serviceAreas.name, slug: serviceAreas.slug, county: serviceAreas.county, center: serviceAreas.center, movers: count(movers.id) })
       .from(serviceAreas)
       .leftJoin(moverServiceAreas, eq(moverServiceAreas.areaId, serviceAreas.id))
       .leftJoin(movers, and(eq(movers.id, moverServiceAreas.moverId), eq(movers.status, "approved")))

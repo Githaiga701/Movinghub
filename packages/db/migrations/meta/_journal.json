@@ -15,6 +15,13 @@
       "when": 1796988774523,
       "tag": "0001_init",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796990813399,
+      "tag": "0002_area_centers",
+      "breakpoints": true
     }
   ]
 }

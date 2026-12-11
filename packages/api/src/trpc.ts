@@ -40,3 +40,9 @@ export const adminProcedure = userProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin" && ctx.user.role !== "ops") throw new TRPCError({ code: "FORBIDDEN" });
   return next();
 });
+
+/** An approved mover: the only kind that can see the feed and quote. */
+export const approvedMoverProcedure = moverProcedure.use(({ ctx, next }) => {
+  if (ctx.mover.status !== "approved") throw new TRPCError({ code: "FORBIDDEN", message: "MOVER_NOT_APPROVED" });
+  return next();
+});

@@ -8,7 +8,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <main className="mx-auto max-w-xl space-y-6 p-4">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">{t(locale, "app.name")}</h1>
-        <nav className="flex gap-4 text-sm underline">
+        <nav className="flex flex-wrap justify-end gap-x-4 text-sm underline">
+          <Link href={`/${locale}/request/new`}>{t(locale, "nav.postMove")}</Link>
           <Link href={`/${locale}/movers`}>{t(locale, "nav.movers")}</Link>
           <Link href={`/${locale}/mover`}>{t(locale, "nav.forMovers")}</Link>
           <Link href={`/${locale}/sign-in`}>{t(locale, "nav.signIn")}</Link>

@@ -37,3 +37,9 @@ export type HireStatus = "claimed_by_customer" | "claimed_by_mover" | "confirmed
 export const canReview = (hire: { status: HireStatus; claimedAt: Date }, now: Date) =>
   hire.status === "confirmed" ||
   (hire.status !== "disputed" && now.getTime() - hire.claimedAt.getTime() >= 48 * 3600_000);
+
+/** When the quote window closes. */
+export const quoteWindowEndsAt = (moveDate: Date, now: Date) => new Date(now.getTime() + quoteWindowHours(moveDate, now) * 3600_000);
+
+/** Today's date in Nairobi, as YYYY-MM-DD. */
+export const nairobiToday = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi" }).format(now);
