@@ -106,3 +106,17 @@ describe("privacy", () => {
     expect(requestForMover(r, { customerContactSharedAt: null, addressSharedAt: new Date() }).pickupLandmark).toBe("Gate B, Hse 12");
   });
 });
+
+import { toKenyanE164 } from "./phone";
+
+describe("phone", () => {
+  it("normalises Kenyan mobiles to E.164", () => {
+    for (const p of ["0712 345 678", "254712345678", "+254712345678", "712345678", "0112-345-678"]) {
+      expect(toKenyanE164(p)).toMatch(/^\+254[17]\d{8}$/);
+    }
+    expect(toKenyanE164("0712345678")).toBe("+254712345678");
+  });
+  it("rejects anything else", () => {
+    for (const p of ["", "0812345678", "+255712345678", "07123456789", "07123abc78"]) expect(toKenyanE164(p)).toBeNull();
+  });
+});

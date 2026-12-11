@@ -42,3 +42,5 @@ jobs:
       - run: pnpm db:migrate
       - name: Seed twice (must be idempotent)
         run: pnpm db:seed && pnpm db:seed
+      - name: API tests against the seeded database
+        run: pnpm --filter @movinghub/api test:db
