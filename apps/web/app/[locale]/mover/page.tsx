@@ -119,7 +119,12 @@ function StatusBanner({ app, locale }: { app: App; locale: Locale }) {
   return (
     <div className="rounded bg-amber-50 p-3">
       <p>{t(locale, `mover.status.${s}`, { reason: app.mover.rejectionReason ?? "" })}</p>
-      {s === "approved" && <Link className="underline" href={`/${locale}/movers/${app.mover.slug}`}>{t(locale, "mover.profileLink")}</Link>}
+      {s === "approved" && (
+        <p className="space-x-4">
+          <Link className="font-semibold underline" href={`/${locale}/mover/feed`}>{t(locale, "nav.feed")}</Link>
+          <Link className="underline" href={`/${locale}/movers/${app.mover.slug}`}>{t(locale, "mover.profileLink")}</Link>
+        </p>
+      )}
     </div>
   );
 }

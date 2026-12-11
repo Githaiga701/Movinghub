@@ -1,5 +1,6 @@
 import { t, type Locale } from "@movinghub/i18n";
 import { TRPCError } from "@trpc/server";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publicApi } from "@/lib/api";
 
@@ -34,6 +35,7 @@ export default async function MoverProfile({ params }: PageProps<"/[locale]/move
       <p className="text-sm text-stone-600">{t(locale, m.type === "company" ? "profile.company" : "profile.individual")} · {t(locale, "movers.verified")}</p>
       <p>{m.ratingCount ? t(locale, "movers.rating", { rating: m.ratingAvg.toFixed(1), count: m.ratingCount }) : t(locale, "movers.new")} · {t(locale, "movers.hires", { count: m.hiresConfirmed })}</p>
       <p>{m.bio}</p>
+      <Link href={`/${locale}/request/new?mover=${m.slug}`} className="inline-block rounded bg-emerald-700 px-4 py-2 font-semibold text-white">{t(locale, "profile.requestQuote")}</Link>
       {m.mpesaRegisteredName && (
         <div className="rounded bg-amber-50 p-3 text-sm">
           <p className="font-semibold">{t(locale, "profile.mpesa", { name: m.mpesaRegisteredName })}</p>
